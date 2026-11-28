@@ -21,7 +21,10 @@ def sent_analyzer():
     response = sentiment_analyzer(text_to_analyse)
     label = response['label']
     score = response['score']
-    return "This given text is identified as {} with score {}.".format(label.split('_')[1],score)
+    if label is None:
+        return "Invalid input, Try again"
+    else:
+        return "This given text is identified as {} with score {}.".format(label.split('_')[1],score)
 @app.route("/")
 def render_index_page():
     ''' This function initiates the rendering of the main application
